@@ -1,5 +1,4 @@
 FROM --platform=linux/amd64 python:3.12-slim-bullseye
-RUN pip3 install poetry
 RUN apt-get update
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
@@ -12,10 +11,11 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 WORKDIR /app
 
 COPY pyproject.toml poetry.lock ./
-RUN pip3 install --upgrade pip
+RUN pip3 install --upgrade pip && \
+    pip3 install poetry
 RUN poetry config virtualenvs.create false
-
-RUN poetry install --without dev --no-root && rm -rf $POETRY_CACHE_DIR
+RUN poetry install --without dev --no-root
+RUN rm -rf $POETRY_CACHE_DIR
 
 COPY src ./src
 COPY .env /app/src/.env

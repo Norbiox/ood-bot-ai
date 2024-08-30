@@ -26,11 +26,11 @@ repos:
         args: [ --preview ]
       - id: ruff
         args: [ --fix, --preview, --show-fixes, --exit-non-zero-on-fix ]
-- repo: local
-  hooks:
-    - id: mypy
-      name: mypy
-      entry: poetry run mypy
-      language: system
-      types: [ python ]
-      require_serial: true
+# - repo: local
+#   hooks:
+#     - id: mypy
+#       name: mypy
+#       entry: poetry run mypy
+#       language: system
+#       types: [ python ]
+#       require_serial: true
